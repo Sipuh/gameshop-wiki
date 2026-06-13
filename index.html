@@ -376,12 +376,6 @@
     padding-left: 8px;
   }
 
-  /* Страница со списком ошибок — убираем отступы и hero */
-  .error-page-content {
-    padding: 0;
-    background: transparent;
-  }
-
   footer {
     background: var(--bg-panel);
     border-top: 1px solid var(--border);
@@ -443,7 +437,7 @@
 
   <!-- ═══════════════ MAIN ═══════════════ -->
   <div class="main">
-    <!-- Hero будет только на главной странице, при переходах он скрывается -->
+    <!-- Hero будет только на главной странице -->
     <div id="heroContainer">
       <section class="hero">
         <div class="hero-image-container">
@@ -531,17 +525,14 @@
   const heroContainer = document.getElementById('heroContainer');
   const contentDiv = document.getElementById('mainContent');
 
-  // Функция скрытия hero (при переходах на страницы ошибок)
   function hideHero() {
     if (heroContainer) heroContainer.style.display = 'none';
   }
 
-  // Функция показа hero (только на главной)
   function showHero() {
     if (heroContainer) heroContainer.style.display = 'block';
   }
 
-  // Функция рендера страницы со списком ошибок (только список, без hero)
   function renderCategoryPage(categoryKey) {
     const cat = articlesDB[categoryKey];
     if (!cat) return;
@@ -578,7 +569,6 @@
     });
   }
 
-  // Функция рендера детальной страницы ошибки (без hero)
   function renderArticlePage(article, categoryKey) {
     hideHero();
     
@@ -612,7 +602,6 @@
     });
   }
 
-  // Рендер главной страницы (карточки категорий + hero виден)
   function renderHomePage() {
     showHero();
     
@@ -627,9 +616,18 @@
       const card = document.createElement('a');
       card.className = `cat-card cat-card--${key === 'ps5' ? 'ps5' : key === 'ps4' ? 'ps4' : key === 'network' ? 'net' : key === 'account' ? 'acc' : 'shop'}`;
       card.href = '#';
+      
+      // ПРАВИЛЬНЫЕ ПУТИ К ИЗОБРАЖЕНИЯМ (без точки в начале)
+      let imgPath = '';
+      if (key === 'ps5') imgPath = 'images/PS-5.png';
+      else if (key === 'ps4') imgPath = 'images/PS-4.png';
+      else if (key === 'network') imgPath = 'images/network.png';
+      else if (key === 'account') imgPath = 'images/users.png';
+      else if (key === 'shop') imgPath = 'images/shop.png';
+      
       card.innerHTML = `
         <div class="cat-card-img">
-          <img class="category-img" src="./images/${key === 'ps5' ? 'PS-5' : key === 'ps4' ? 'PS-4' : key === 'network' ? 'network' : key === 'account' ? 'users' : 'shop'}.png" 
+          <img class="category-img" src="${imgPath}" 
                alt="${cat.name}"
                onerror="this.src='https://placehold.co/600x800/0d0b1e/${cat.borderColor.replace('#', '')}?text=${cat.name}&font=monospace';">
         </div>
@@ -650,7 +648,6 @@
     }
   }
 
-  // Рендер сайдбара
   function renderSidebar() {
     const sidebarNav = document.getElementById('sidebarNav');
     sidebarNav.innerHTML = '';
@@ -698,7 +695,6 @@
     });
   }
 
-  // Поиск
   function setupSearch() {
     const searchInput = document.getElementById('globalSearch');
     searchInput.addEventListener('input', (e) => {
